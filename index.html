@@ -7,8 +7,6 @@
 <meta name="theme-color" content="#0e7c86">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef3f2;--surf:#fff;--ink:#16302f;--mute:#5d7573;--line:#d3e0de;--work:#0e7c86;--rest:#b97a10;--on:#fff}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1c1e;--surf:#17292b;--ink:#e6f0ef;--mute:#93aba9;--line:#26403f;--work:#35b6c1;--rest:#e3a93f;--on:#06282b}}
@@ -479,7 +477,10 @@ $("#setpin").onclick=async()=>{
   const d=D.get();d.pin=p?await hx(p):"";D.set(d);toast(p?"পিন সেট হয়েছে":"পিন বন্ধ হয়েছে");
 };
 if(!D.get().pin)$("#lock").hidden=true;
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  navigator.serviceWorker.ready.then(()=>{if(!localStorage.getItem("myex_off")){localStorage.setItem("myex_off","1");toast("এখন থেকে ইন্টারনেট ছাড়াও চলবে")}}).catch(()=>{});
+}
 chk();
 home();
 </script>
